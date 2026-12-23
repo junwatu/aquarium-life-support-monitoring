@@ -677,7 +677,7 @@ Every 5 seconds it sends one reading for every tank, and the reading depends on 
 
 On each tick, there is about a 5% chance that one running device fails, so something breaks roughly once every 20 ticks, or every couple of minutes. Equipment stays in fault until someone resets it, so an ignored failure keeps getting worse, just like a real one.
 
-> **Note:** In live mode the simulator writes real readings, alerts, and equipment faults to GridDB Cloud under your container prefix. Use a dedicated prefix or database if you don't want sample data mixed with real data.
+> **Note:** In live mode the simulator saves its made-up readings, alerts, and equipment faults to your GridDB Cloud database, under your container prefix. Use a dedicated prefix or database if you don't want sample data mixed with real data.
 
 ## Query Patterns and Examples
 
