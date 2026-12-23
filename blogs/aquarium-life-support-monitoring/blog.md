@@ -7,10 +7,10 @@ This tutorial builds a life-support monitor for a room of aquarium tanks: a live
 ## Table of Contents
 
 - [Background](#background)
+- [What You'll Build](#what-youll-build)
 - [Requirements](#requirements)
 - [How to Run](#how-to-run)
 - [Why Use GridDB Native?](#why-use-griddb-native)
-- [What You'll Build](#what-youll-build)
 - [System Architecture](#system-architecture)
 - [Monitoring the Tanks](#monitoring-the-tanks)
 - [Data Model](#data-model)
@@ -30,6 +30,16 @@ Many of the problems that kill fish in a tank start as slow failures that nobody
 A keeper running a room of tanks, at a public aquarium, a fish store, or a research lab, usually checks water with test kits once or twice a day. That catches problems, but often hours too late. Sensors can catch them in minutes, but only if someone is watching the numbers, and the numbers mean different things in different tanks: 26 °C is fine for freshwater but close to the top of the range for a reef, and an ammonia level a freshwater tank shrugs off is already dangerous for corals.
 
 This app watches the numbers for the keeper. Every tank has a profile with its safe ranges. Each reading is checked against that profile, and the moment a value leaves its range, an alert opens. When the keeper fixes the cause, by resetting a pump or doing a water change, the next good reading closes the alert by itself.
+
+## What You'll Build
+
+- A tank grid of 12 tanks in three zones, Reef, Freshwater, and Quarantine. Each tile shows four key readings coloured against that tank's safe range, plus a status dot for its pump, heater, and air pump.
+- A tank panel with a one-hour chart for each of the five metrics, drawn over the tank's safe band; the active alerts with an **Ack** button; switches for each piece of equipment, with **Reset** for one in fault; and buttons to log a water change, a buffer dose, a filter clean, or a feeding.
+- A 3D view of the same room, one click away, where the water, fish, bubbles, and lamps show each tank's state.
+- An event feed of alerts opened, cleared, and acknowledged, equipment changes, and maintenance. It starts collapsed to the newest event; click its header to open the full list.
+- A summary row: tanks reporting, tanks in alert, active and unacknowledged alerts, equipment faults, and equipment switched off.
+- A simulator in which the equipment really matters: switch off a heater and the tank cools, a failed pump stops the flow and lets ammonia climb, and a water change brings ammonia back down.
+- Two ways to run it: a demo with no database, or live on GridDB Cloud.
 
 Here is the 3D view of the tank room in the finished app:
 
@@ -239,16 +249,6 @@ Life-support data splits neatly into GridDB's two container types, and the nativ
 - **The timestamp is the key.** A sensor that resends a reading after a network glitch writes the same row again, which leaves one row. The alert ID is built from the reading time too, so a resent reading can't open a second alert.
 
 The current GridDB Python client is built on the GridDB Java client through JPype, so this app uses it from a small Python worker. Node.js serves the dashboard and the HTTP API and hands every database call to that worker.
-
-## What You'll Build
-
-- A tank grid of 12 tanks in three zones, Reef, Freshwater, and Quarantine. Each tile shows four key readings coloured against that tank's safe range, plus a status dot for its pump, heater, and air pump.
-- A tank panel with a one-hour chart for each of the five metrics, drawn over the tank's safe band; the active alerts with an **Ack** button; switches for each piece of equipment, with **Reset** for one in fault; and buttons to log a water change, a buffer dose, a filter clean, or a feeding.
-- A 3D view of the same room, one click away, where the water, fish, bubbles, and lamps show each tank's state.
-- An event feed of alerts opened, cleared, and acknowledged, equipment changes, and maintenance. It starts collapsed to the newest event; click its header to open the full list.
-- A summary row: tanks reporting, tanks in alert, active and unacknowledged alerts, equipment faults, and equipment switched off.
-- A simulator in which the equipment really matters: switch off a heater and the tank cools, a failed pump stops the flow and lets ammonia climb, and a water change brings ammonia back down.
-- Two ways to run it: a demo with no database, or live on GridDB Cloud.
 
 ## System Architecture
 
