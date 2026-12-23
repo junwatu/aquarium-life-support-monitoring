@@ -1,0 +1,31 @@
+{
+  "name": "griddb-aquarium-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aquarium Life-Support Monitoring System using the GridDB native Python bridge",
+  "workspaces": [
+    "dashboard",
+    "native-bridge"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "npm install",
+    "setup:mac": "npm run setup:mac --workspace=native-bridge",
+    "install:cloud-jar": "bash native-bridge/scripts/install-cloud-jar.sh",
+    "doctor": "node scripts/doctor.mjs",
+    "init": "node scripts/run.mjs init",
+    "seed": "node scripts/run.mjs seed",
+    "dev:griddb": "node scripts/run.mjs health",
+    "build": "npm run build --workspace=dashboard",
+    "api": "npm run build && node scripts/run.mjs server",
+    "dev": "npm run build && node scripts/run.mjs server",
+    "dev:live": "npm run build && node scripts/run.mjs server",
+    "dev:demo": "npm run build && node scripts/run.mjs demo",
+    "check": "node scripts/check.mjs",
+    "test": "node --test native-bridge/test/*.test.js && npm run test:python",
+    "test:python": "cd native-bridge && python3 -m unittest discover -s python"
+  }
+}

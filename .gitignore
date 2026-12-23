@@ -1,0 +1,18 @@
+node_modules/
+apps/native-bridge/.venv/
+apps/native-bridge/.env
+apps/*/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Frontend build output
+apps/dashboard/dist/
+
+# Native GridDB runtime built by npm run setup:mac (the Cloud jar is licensed; never commit it)
+apps/native-bridge/lib/*.jar
+apps/native-bridge/.build/
+
+# Archify diagram working files
+.archify/
+.claude/
